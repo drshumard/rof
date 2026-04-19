@@ -56,8 +56,9 @@
 
         html,
         body {
-            height: 100%;
-            overflow: hidden;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         body {
@@ -134,15 +135,14 @@
         }
 
         .app-container {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px 20px;
+            padding: 40px 20px;
             position: relative;
             z-index: 1;
-            overflow: hidden;
         }
 
         .header {
@@ -1521,7 +1521,7 @@
         </div>
     </div>
     <script>
-        const N8N_WEBHOOK = "https://drshumard.app.n8n.cloud/webhook/2f2dadaf-dd24-4713-bb2c-48b1354a8d35";
+        const N8N_WEBHOOK = "https://drshumard.app.n8n.cloud/webhook-test/larynxstaging";
         const STATUS_SERVER = '';
         let currentStep = 1;
         let formData = { director: null, preferredName: '', marriageStatus: null, partnerName: '', insulinStatus: null, insulinType: [], medicationStatus: null, medications: [], glucoseFile: null, enzymeFile: null };
@@ -1572,7 +1572,7 @@
         const uploadEnzyme = document.getElementById('upload-enzyme');
         const submitBtn = document.getElementById('submit-btn');
         glucoseFileInput.addEventListener('change', () => { const file = glucoseFileInput.files[0]; if (file && file.type === 'application/pdf') { formData.glucoseFile = file; glucoseLabel.textContent = `✓ ${file.name.slice(0, 15)}...`; uploadGlucose.classList.add('has-file'); } else { formData.glucoseFile = null; glucoseLabel.textContent = 'Blood Test'; uploadGlucose.classList.remove('has-file'); } validateStep6(); });
-        enzymeFileInput.addEventListener('change', () => { const file = enzymeFileInput.files[0]; if (file && file.type === 'application/pdf') { formData.enzymeFile = file; enzymeLabel.textContent = `✓ ${file.name.slice(0, 15)}...`; uploadEnzyme.classList.add('has-file'); } else { formData.enzymeFile = null; enzymeLabel.textContent = 'Enzymes'; uploadEnzyme.classList.remove('has-file'); } validateStep6(); });
+        enzymeFileInput.addEventListener('change', () => { const file = enzymeFileInput.files[0]; if (file && file.type === 'application/pdf') { formData.enzymeFile = file; enzymeLabel.textContent = `✓ ${file.name.slice(0, 15)}...`; uploadEnzyme.classList.add('has-file'); } else { formData.enzymeFile = null; enzymeLabel.textContent = 'Toxin Test'; uploadEnzyme.classList.remove('has-file'); } validateStep6(); });
         function validateStep6() { submitBtn.disabled = !(formData.glucoseFile && formData.enzymeFile); }
         document.querySelectorAll('.next-btn').forEach(btn => { btn.addEventListener('click', () => { if (currentStep < 6) { showStep(currentStep + 1); } }); });
         document.querySelectorAll('.back-btn').forEach(btn => { btn.addEventListener('click', () => { if (currentStep > 1) { showStep(currentStep - 1); } }); });
